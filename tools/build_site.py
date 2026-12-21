@@ -70,16 +70,7 @@ EN_PAGES = [
 ]
 
 # 공개 페이지에서만 바꿀 문구: (원고 문구, 공개용 문구). 원고에서 못 찾으면 멈춘다. 한국어 글에만 쓴다.
-PUBLIC_EDITS = {
-    '11': [
-        ("- 『베어링 공학』의 '주요 치수와 호칭 기호' — 치수 계열과 정밀도 등급, 인치 베어링까지 더 자세히 *(2027년 1월 출간 예정)*",
-         "- 준비 중인 베어링 공학책의 '주요 치수와 호칭 기호' — 치수 계열과 정밀도 등급, 인치 베어링까지 더 자세히 *(출간 준비 중)*"),
-    ],
-    '16': [
-        ("- 이 글은 준비 중인 교양책 『세상을 움직이는 기술, 베어링 이야기』 1장의 두 꼭지를 줄인 것이에요. 책이 나오면 이곳에서 알려 드릴게요.",
-         "- 이 글은 준비 중인 교양책 1장의 두 꼭지를 줄인 것이에요. 책이 나오면 이곳에서 알려 드릴게요."),
-    ],
-}
+PUBLIC_EDITS = {}
 
 # 공개 페이지에 남으면 안 되는 말 (작업용 메모, 사업 계획, 책 제목)
 FORBIDDEN = ['올릴 때 쓸 정보', '현장 이야기 자리', '큰아빠', '사장님', '사실 확인', '수수료', '목표액', '『', '』']
@@ -272,8 +263,12 @@ def md_to_html(md, cta_html):
             continue
         m = re.match(r'^!\[([^\]]*)\]\((\S+)\)\s*$', line)
         if m:
-            out.append(f'<figure><img src="{esc(m.group(2))}" alt="{esc(m.group(1))}"></figure>')
+            out.append(f'<figure><img src="{esc(m.group(2))}" alt="{esc(m.group(1))}">')
             i += 1
+            if i < len(lines) and lines[i].startswith('^ '):   # 그림 바로 아랫줄 '^ …'는 사진 설명과 출처
+                out[-1] += f'<figcaption>{inline(lines[i][2:])}</figcaption>'
+                i += 1
+            out[-1] += '</figure>'
             continue
         if line.startswith('|'):
             block = []
@@ -437,7 +432,7 @@ def render_posts(lang, src_dir, files, out, pairs):
     posts = [load_post(os.path.join(src_dir, f)) for f in files]
     for p in posts:
         publicize(p, posts, lang)
-    cards, paths = [], []
+    cards, paths, first_image = [], [], ''
     for p in posts:
         images = []
 
@@ -466,13 +461,13 @@ def render_posts(lang, src_dir, files, out, pairs):
         check(doc, f"#{p['num']} ({lang})")
         os.makedirs(os.path.join(out, path))
         open(os.path.join(out, path, 'index.html'), 'w', encoding='utf-8').write(doc)
+        first_image = first_image or og
         thumb = f'<img src="{"../" if lang == "en" else ""}images/{images[0]}" alt="">' if images else ''
         cards.append(f'<a class="card" href="posts/{p["slug"]}/">{thumb}<div class="body">'
                      f'<span class="tag">{esc(p["category"])}</span><h2>{esc(p["title"])}</h2>'
                      f'<p>{esc(p["desc"])}</p></div></a>')
         paths.append(path)
         print(f"#{p['num']} → {path} (그림 {len(images)}장)")
-    first_image = BASE_URL + 'images/' + f"{posts[0]['slug']}{'-en' if lang == 'en' else ''}-1.png"
     return cards, paths, first_image
 
 
