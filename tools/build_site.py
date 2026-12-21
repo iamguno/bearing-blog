@@ -58,11 +58,11 @@ TOOLS_DIR = '도구'
 TOOLS = [('번호 검색기 틀.html', '번호 검색기 문구.json', 'finder')]
 
 # 첫 화면에 보이는 순서
-POSTS = ['06_단종된 베어링, 어디서 구하나요.md', '05_같은 베어링인데 회사마다 번호가 달라요.md', '17_풍력발전기의 거대한 날개를 받치는 베어링.md', '11_베어링 번호 읽는 법.md', '16_통나무에서 볼 베어링까지.md']
+POSTS = ['07_정품과 모조품, 어떻게 가려낼까.md', '06_단종된 베어링, 어디서 구하나요.md', '05_같은 베어링인데 회사마다 번호가 달라요.md', '17_풍력발전기의 거대한 날개를 받치는 베어링.md', '11_베어링 번호 읽는 법.md', '16_통나무에서 볼 베어링까지.md']
 
 # 영어판 (2026-10-30부터 ★ 글을 한국어 글과 함께 올림). 원고 폴더의 '영어판' 안, 고정 페이지는 '영어판/고정 페이지' 안.
 EN_DIR = '영어판'
-EN_POSTS = ['06_Discontinued Bearings.md', '05_Bearing Interchange.md', '17_Wind Turbine Bearings.md', '11_How to Read Bearing Numbers.md', '16_History of Bearings.md']
+EN_POSTS = ['07_Counterfeit Bearings.md', '06_Discontinued Bearings.md', '05_Bearing Interchange.md', '17_Wind Turbine Bearings.md', '11_How to Read Bearing Numbers.md', '16_History of Bearings.md']
 EN_PAGES = [
     ('About.md', 'about', 'ROVIA TECH is a bearing company in Seoul, Korea. Our blog explains bearings from 30 years in the field.'),
     ('Contact.md', 'contact', 'Ask us for a bearing quote, a cross-reference between brands, or help finding a discontinued bearing.'),
@@ -578,6 +578,10 @@ def build(src, out):
         if not files:
             continue
         cards, post_paths, first_image = render_posts(lang, src_dir, files, out, slugs)
+        # 첫 화면·소개·문의·검색기를 공유할 때 뜨는 사진 (다른 회사 건물 사진이 되지 않게 고정)
+        site_image = 'images/discontinued-bearings-en-1.jpg' if lang == 'en' else 'images/discontinued-bearings-1.jpg'
+        if os.path.exists(os.path.join(out, site_image)):
+            first_image = first_image.split('/images/')[0] + '/' + site_image
         paths.append(render_home(lang, cards, out, first_image))
         paths += post_paths
         paths += render_tools(lang, src, out, first_image)
