@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="FnGy8vwjUJnrvPE3zHXfZ7db4EVpizQZHd8lW3kn4e0">
+<meta name="naver-site-verification" content="fee8d032d96fe8d049fef2ab432df04f8d8b290f">
+<link rel="alternate" hreflang="ko" href="https://blog.roviatech.co.kr/posts/bearing-noise/">
+<link rel="alternate" hreflang="en" href="https://blog.roviatech.co.kr/en/posts/bearing-noise/">
+<link rel="alternate" hreflang="x-default" href="https://blog.roviatech.co.kr/posts/bearing-noise/">
+<script>(function(){if(location.hostname!=='blog.roviatech.co.kr'){return;}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-C03R1C6F9V';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','G-C03R1C6F9V');})();</script>
+<title>베어링에서 소리가 나요 — 소리로 보는 고장 신호 | 로비아테크 블로그</title>
+<meta name="description" content="베어링에서 나는 소리로 무엇을 알 수 있을까요? 규칙적인 소리와 불규칙한 소리의 차이, 정말 베어링 소리인지 확인하는 법, 바로 기계를 세워야 할 때.">
+<link rel="canonical" href="https://blog.roviatech.co.kr/posts/bearing-noise/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="로비아테크 블로그">
+<meta property="og:title" content="베어링에서 소리가 나요 — 소리로 보는 고장 신호 | 로비아테크 블로그">
+<meta property="og:description" content="베어링에서 나는 소리로 무엇을 알 수 있을까요? 규칙적인 소리와 불규칙한 소리의 차이, 정말 베어링 소리인지 확인하는 법, 바로 기계를 세워야 할 때.">
+<meta property="og:image" content="https://blog.roviatech.co.kr/images/bearing-noise-1.jpg">
+<meta property="og:url" content="https://blog.roviatech.co.kr/posts/bearing-noise/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="lang-hint" id="lang-hint" hidden data-nosnippet lang="en"><div class="inner"><span>This page is also available in English. <a href="../../en/posts/bearing-noise/" hreflang="en">Read in English →</a></span><button type="button" aria-label="Close">×</button></div></div>
+<script>
+(function () {
+  var KEY = 'roviatech-lang-hint', box = document.getElementById('lang-hint'), closed = null;
+  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  var korean = langs.some(function (l) { return /^ko\b/i.test(l || ''); });
+  try { closed = localStorage.getItem(KEY); } catch (e) {}
+  if (korean || closed) { return; }
+  box.hidden = false;
+  box.querySelector('button').addEventListener('click', function () {
+    box.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+})();
+</script>
+<header class="site-header"><div class="inner"><a class="brand" href="../../">로비아테크 <span>블로그</span></a><nav><a href="../../finder/">번호 검색기</a><a href="../../about/">소개</a><a href="../../contact/">문의</a><a class="lang" href="../../en/posts/bearing-noise/" hreflang="en">English</a></nav></div></header>
+<main>
+<p class="crumbs"><a href="../../">← 글 목록</a> · <span class="tag">베어링 질문</span></p>
+<h1>베어링에서 소리가 나요 — 소리로 보는 고장 신호</h1>
+<p>대전 KAIST 연구팀이 6205 베어링 하나를 망가질 때까지 <a href="https://doi.org/10.1016/j.dib.2024.110403">돌려 본 적이 있어요</a>. 작은 모터에 흔히 들어가는 크기입니다. 여기에 위에서 600kg, 축 방향으로 300kg의 힘을 주고 1분에 1,780번쯤 돌렸어요. 5분 돌리고 15분 쉬기를 되풀이해서, 실제로 돌아간 시간이 128시간이 됐을 때 멈췄습니다. 안쪽 고리와 바깥 고리에서 쇠가 떨어져 나갔고, 볼에도 흠이 나 있었어요.</p>
+<p>눈여겨볼 것은 그 사이에 진동이 움직인 모양입니다. 안쪽 고리에서 오는 진동은 차츰 커지다가 <strong>한동안 도로 작아졌어요.</strong> 그러다 다시 커졌을 때는 베어링이 이미 망가져 있었습니다. 떨어져 나간 자리의 날카로운 모서리를 볼이 밟고 지나가면서 무디게 만들면 이런 일이 생길 수 있어요. 며칠 나던 소리가 잦아들었다고 저절로 나은 게 아니라는 뜻이죠.</p>
+<h2>규칙적인 소리인지부터 들어 보세요</h2>
+<p>베어링 바깥 고리에 흠이 하나 있으면 볼이 그 위를 지날 때마다 한 번씩 부딪칩니다. 6205에는 볼이 아홉 개 들었고, 축이 한 바퀴 도는 동안 흠을 밟는 볼은 서너 개예요. 1분에 1,780번 도는 모터라면 1초에 백 번이 조금 넘습니다. 한 번 한 번이 들리지 않고 "드르륵"이나 "웅" 하는 소리로 이어지는 까닭이에요. 천천히 도는 기계라면 "딱, 딱, 딱" 하고 따로 들리기도 합니다.</p>
+<p>모래처럼 드문드문 튀는 소리는 달라요. 흠은 늘 같은 자리에 있지만 먼지는 굴러다니니까요. 일본 베어링 회사 JTEKT(코요)는 소리를 이렇게 나눕니다.</p>
+<div class="table-wrap"><table><thead><tr><th>들리는 소리</th><th>의심할 것</th></tr></thead><tbody><tr><td>리벳을 박는 듯한 규칙적인 소리</td><td>볼이 구르는 길의 흠이나 녹</td></tr><tr><td>망치로 크게 두드리는 듯한 규칙적인 소리</td><td>쇠가 떨어져 나감</td></tr><tr><td>흐릿한 사이렌 같은 소리</td><td>볼에 눌린 자국</td></tr><tr><td>모래가 섞인 듯 불규칙한 소리</td><td>먼지나 쇳가루가 들어감</td></tr><tr><td>북 치듯 둥둥거리는 소리</td><td>끼워맞춤이 헐겁거나 틈새가 너무 큼</td></tr><tr><td>유난히 큰 쇳소리</td><td>기름 부족, 잘못된 설치, 지나친 힘</td></tr></tbody></table></div>
+<p>끽끽거리는 소리는 조금 봐줘도 될 때가 있어요. 그리스를 넣은 원통 롤러 베어링은 겨울에 이런 소리를 자주 내는데, 코요는 이것만으로 크게 상하는 일은 드물다고 설명합니다. 그래도 날이 풀렸는데 계속 난다면 윤활을 살펴보세요.</p>
+<figure><img src="../../images/bearing-noise-1.jpg" alt="금속 표면을 확대한 사진. 가운데가 끊긴 길쭉한 타원 모양의 검은 자국이 있고 길이 2mm, 폭 0.5mm라고 표시돼 있다"><figcaption>볼이 구르는 길에 난 자국을 현미경으로 본 모습이에요. 길이가 2mm밖에 안 됩니다. 원본을 옆으로 눕혔어요. 사진: <a href="https://commons.wikimedia.org/wiki/File:False_brinelling_schwack.png">Fabian Schwack, 위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<p>위 사진은 베어링이 제대로 돌지 않고 제자리에서 떨기만 할 때 생기는 자국입니다. 오래 세워 둔 예비 모터도 옆 기계가 계속 울리면 이렇게 될 수 있어요. 새것 같은 모터를 처음 켰는데 소리가 난다면 의심해 볼 만하죠.</p>
+<h2>정말 베어링 소리일까</h2>
+<p>모터에서 웅 소리가 나면 전원을 꺼 보세요. 축은 아직 돌고 있는데 소리만 뚝 끊기면 전기 쪽에서 나는 소리일 가능성이 큽니다. 축이 느려지면서 소리도 같이 낮아지면 베어링을 비롯해 도는 부품을 의심할 차례예요.</p>
+<p>어느 쪽 베어링인지 찾을 때는 정비용 청진기를 씁니다. 긴 쇠막대 끝을 베어링이 든 몸통에 대고 듣기도 해요. 드라이버를 귀에 대는 것도 같은 방법인데, 도는 축이나 팬에는 절대로 대지 마세요. 소매와 머리카락도 조심해야 합니다. 양쪽을 번갈아 들어 보고, 같은 기계가 옆에 있으면 그것과 견주어 보면 차이가 금방 드러나요.</p>
+<figure><img src="../../images/bearing-noise-2.jpg" alt="모자를 쓴 철도원이 화물차 옆에서 허리를 숙이고 바퀴 쪽 쇠 상자에 손을 대고 있다"><figcaption>1941년 스웨덴 크륄보에서 화차 바퀴의 축 상자에 손을 대고 있는 철도원. 필름 가장자리를 잘라 썼어요. 사진: <a href="https://commons.wikimedia.org/wiki/File:527_Klart_i_Krylbo._NMAx.0001207.jpg">K W Gullers, 위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<p>철도에는 이 일을 맡은 사람이 따로 있었습니다. 역에 열차가 서면 긴 망치로 바퀴를 두드리며 걸었어요. 금이 간 바퀴는 깨진 종처럼 소리가 탁했거든요. 베어링이 든 축 상자에는 손등을 대서 뜨거운지 보았습니다. 지금은 선로 옆의 온도 감지기가 대신하는 곳이 많지만, 소리와 열을 함께 본다는 점은 그대로예요.</p>
+<h2>바로 멈춰야 할 때</h2>
+<p>소리에 열이 겹치면 기다리지 마세요. 베어링 온도는 보통 기계를 켜고 한두 시간이면 더 오르지 않습니다. 그 뒤에도 계속 오르거나 갑자기 뜨거워지면 세우고 봐야 해요. 소리가 하루가 다르게 커질 때, 축이 흔들릴 때, 그리스가 시커멓게 새어 나올 때도 마찬가지입니다.</p>
+<p>소리만 조금 달라졌고 뜨겁지 않다면 휴대폰으로 녹음해 두세요. 날마다 같은 자리에서 10초씩만 해도 커지는지 아닌지 알 수 있어요. 기름이 모자란 소리였다면 그리스를 채운 뒤 조용해질 텐데, 며칠 만에 다시 난다면 이미 상했을 가능성이 크니 바꿀 준비를 하세요.</p>
+<p>바꾸기로 했으면 새 베어링을 끼우기 전에 헌것을 버리지 마세요. 새겨진 번호가 있어야 같은 것을 구할 수 있고, 닳은 자리를 보면 왜 망가졌는지도 짐작할 수 있습니다. 까닭을 모르고 바꾸면 새 베어링도 같은 소리를 내기 쉬워요.</p>
+<p>문의하실 때 <a href="../how-to-read-bearing-numbers/">베어링 번호</a>와 녹음한 소리, 기계 이름과 도는 속도를 함께 보내 주시면 훨씬 빨리 찾을 수 있습니다.</p>
+<h2>더 알아보기</h2>
+<ul><li><a href="../how-to-read-bearing-numbers/">베어링 번호 읽는 법 — 6205ZZ는 무슨 뜻일까</a></li><li><a href="../counterfeit-bearings/">정품과 모조품, 어떻게 가려낼까</a></li></ul>
+<div class="cta"><p>이 베어링 찾으세요? 번호나 사진만 보내 주세요.</p><a class="btn" href="../../contact/" data-mail data-lang="ko" data-u="iamguno" data-d="naver.com" data-s="[블로그 문의] 베어링에서 소리가 나요 — 소리로 보는 고장 신호">견적 문의하기</a></div>
+</main>
+<footer><div class="inner">© 2026 로비아테크 · <a href="../../privacy/">개인정보 처리방침</a></div></footer>
+<script>
+(function () {
+  var bodies = {
+    ko: '베어링 번호(호칭):\n제조사:\n수량:\n희망 납기:\n쓰는 곳(장비):\n회사명:\n연락처:\n\n사진이 있으면 첨부해 주세요.',
+    en: 'Bearing number:\nBrand:\nQuantity:\nRequired delivery date:\nApplication (machine):\nCompany:\nCountry:\nPhone:\n\nPlease attach photos if you have them.'
+  };
+  var notes = {
+    ko: ['메일 앱이 열리지 않으면 이 주소로 보내 주세요: ', '주소 복사', '복사했어요'],
+    en: ["If your email app didn't open, please write to: ", 'Copy address', 'Copied']
+  };
+  function addr(el) { return el.getAttribute('data-u') + '@' + el.getAttribute('data-d'); }
+  function note(a) {
+    var next = a.nextElementSibling;
+    if (next && next.className === 'mail-note') { return; }
+    var t = notes[a.getAttribute('data-lang')] || notes.ko;
+    var p = document.createElement('p'), b = document.createElement('strong'), c = document.createElement('button');
+    p.className = 'mail-note';
+    b.textContent = addr(a);
+    c.type = 'button';
+    c.textContent = t[1];
+    c.addEventListener('click', function () {
+      function select() {
+        var r = document.createRange(), s = window.getSelection();
+        r.selectNodeContents(b); s.removeAllRanges(); s.addRange(r);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(b.textContent).then(function () { c.textContent = t[2]; }, select);
+      } else {
+        select();
+      }
+    });
+    p.appendChild(document.createTextNode(t[0]));
+    p.appendChild(b);
+    p.appendChild(c);
+    a.parentNode.insertBefore(p, a.nextSibling);
+  }
+  document.querySelectorAll('[data-mailtext]').forEach(function (el) { el.textContent = addr(el); });
+  document.querySelectorAll('a[data-mail]').forEach(function (a) {
+    var counted = false;
+    a.addEventListener('click', function () {
+      a.href = 'mailto:' + addr(a) + '?subject=' + encodeURIComponent(a.getAttribute('data-s') || '') +
+               '&body=' + encodeURIComponent(bodies[a.getAttribute('data-lang')] || bodies.ko);
+      if (!counted && typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {lead_source: 'quote_button'});
+        counted = true;
+      }
+      note(a);
+    });
+  });
+})();
+</script>
+</body>
+</html>
