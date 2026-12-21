@@ -11,6 +11,7 @@
 - 영어 페이지는 방문자가 동의할 때만 방문 통계를 켠다 (유럽 쿠키 규정).
 - 한국어 페이지는 브라우저 언어에 한국어가 없는 방문자에게만 맨 위에 영어 안내 띠를 띄운다. 자동으로 넘기지는 않는다
   (구글이 언어에 따라 강제로 넘기지 말라고 안내하고, 넘기면 한국어 페이지가 검색에 덜 잡힐 수 있다).
+- 도구 페이지(번호 검색기)는 원고 폴더의 '도구'에 html 조각으로 쓴다 (TOOLS).
 - 아직 정하지 않은 책 제목과 일정은 공개용 문구로 바꾼다 (PUBLIC_EDITS).
 - SITE_OPEN이 True면 robots.txt와 사이트맵을 만들고, False면 모든 페이지에 검색 제외(noindex)와 미리보기 표시를 넣는다.
 """
@@ -46,6 +47,14 @@ PAGES = [
     ('소개.md', 'about', '30년 베어링 현장 경험으로 베어링을 쉽게 풀어 쓰는 로비아테크 블로그를 소개해요.'),
     ('문의.md', 'contact', '베어링 견적, 호환품·단종품 찾기, 고장 상담을 메일로 받아요.'),
     ('개인정보 처리방침.md', 'privacy', '로비아테크 블로그가 문의로 받은 개인정보를 어떻게 쓰고 관리하는지 알려 드려요.'),
+]
+
+# 도구 페이지: (원고 폴더의 '도구' 안 html 조각, 주소, 제목, 검색 결과에 보일 설명). 한국어만.
+# 검색어는 애널리틱스의 view_search_results 이벤트(검색어)로 센다. '없음'은 아직 없는 번호, '치수'는 치수로 찾은 것.
+TOOLS_DIR = '도구'
+TOOLS = [
+    ('베어링 번호 검색기.html', 'finder', '베어링 번호 검색기',
+     '6205ZZ 같은 베어링 번호를 넣으면 안지름·바깥지름·폭과 기호의 뜻을 알려 드려요. 번호가 지워졌으면 치수로도 찾을 수 있어요.'),
 ]
 
 # 첫 화면에 보이는 순서
@@ -383,6 +392,7 @@ def page(title, desc, body_html, depth, og_image, path, og_type='article', lang=
                       else ('Some of our articles are also in English.', 'See English articles →'))
         hint = (LANG_HINT_HTML.replace('@@TEXT@@', text).replace('@@LINK@@', link)
                 .replace('@@HREF@@', esc(switch or './')))
+    tool_nav = ''.join(f'<a href="{up}{s}/">번호 검색기</a>' for _, s, _, _ in TOOLS) if lang == 'ko' else ''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -401,7 +411,7 @@ def page(title, desc, body_html, depth, og_image, path, og_type='article', lang=
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
-{bar}{hint}<header class="site-header"><div class="inner"><a class="brand" href="{home or './'}">{L["brand"]}</a><nav><a href="{home}about/">{L["about"]}</a><a href="{home}contact/">{L["contact"]}</a><a class="lang" href="{switch or './'}" hreflang="{other}">{L["switch"]}</a></nav></div></header>
+{bar}{hint}<header class="site-header"><div class="inner"><a class="brand" href="{home or './'}">{L["brand"]}</a><nav>{tool_nav}<a href="{home}about/">{L["about"]}</a><a href="{home}contact/">{L["contact"]}</a><a class="lang" href="{switch or './'}" hreflang="{other}">{L["switch"]}</a></nav></div></header>
 <main>
 {body_html}
 </main>
@@ -495,12 +505,28 @@ def render_pages(lang, page_dir, pages, out, first_image, pair_slugs):
     return paths
 
 
+def render_tools(src, out, first_image):
+    L, paths = LANG['ko'], []
+    for name, slug, title, desc in TOOLS:
+        frag = open(os.path.join(src, TOOLS_DIR, name), encoding='utf-8').read()
+        cta = f'<div class="cta"><p>{esc(L["home_cta"])}</p>{mail_button(L["subject"] + L["general"], "../contact/")}</div>'
+        doc = page(f'{title} | {L["site"]}', desc, f'<h1>{esc(title)}</h1>\n' + frag.replace('@@CTA@@', cta), 1,
+                   first_image, f'{slug}/', og_type='website')
+        check(doc, name)
+        os.makedirs(os.path.join(out, slug))
+        open(os.path.join(out, slug, 'index.html'), 'w', encoding='utf-8').write(doc)
+        paths.append(f'{slug}/')
+        print(f'{name} → {slug}/')
+    return paths
+
+
 def render_home(lang, cards, out, first_image):
     L = LANG[lang]
     contact = 'contact/'
     home_cta = (f'<div class="cta"><p>{esc(L["home_cta"])}</p>'
                 f'{mail_button(L["subject"] + L["general"], contact, lang)}</div>' if SITE_OPEN else '')
-    body = (f'<section class="hero"><h1>{esc(L["site"])}</h1><p>{esc(L["intro"])}</p></section>\n'
+    tool_link = ''.join(f'<p><a class="btn" href="{s}/">{esc(t)}</a></p>' for _, s, t, _ in TOOLS) if lang == 'ko' else ''
+    body = (f'<section class="hero"><h1>{esc(L["site"])}</h1><p>{esc(L["intro"])}</p>{tool_link}</section>\n'
             '<section class="cards">' + ''.join(cards) + '</section>\n'
             f'<p class="more">{esc(L["more"])}</p>\n' + home_cta)
     path = 'en/' if lang == 'en' else ''
@@ -517,7 +543,7 @@ def build(src, out):
     slugs = {'ko': {load_post(os.path.join(src, f))['slug'] for f in POSTS},
              'en': {load_post(os.path.join(en_src, f))['slug'] for f in EN_POSTS}}
     page_pairs = {slug for _, slug, _ in PAGES} & {slug for _, slug, _ in EN_PAGES}
-    for d in ('posts', 'images', 'en') + tuple(slug for _, slug, _ in PAGES):
+    for d in ('posts', 'images', 'en') + tuple(slug for _, slug, _ in PAGES) + tuple(t[1] for t in TOOLS):
         shutil.rmtree(os.path.join(out, d), ignore_errors=True)
     for d in ('posts', 'images', 'en/posts'):
         os.makedirs(os.path.join(out, d))
@@ -536,6 +562,8 @@ def build(src, out):
         cards, post_paths, first_image = render_posts(lang, src_dir, files, out, slugs)
         paths.append(render_home(lang, cards, out, first_image))
         paths += post_paths
+        if lang == 'ko':
+            paths += render_tools(src, out, first_image)
         paths += render_pages(lang, page_dir, pages, out, first_image, page_pairs)
 
     robots, sitemap = os.path.join(out, 'robots.txt'), os.path.join(out, 'sitemap.xml')
