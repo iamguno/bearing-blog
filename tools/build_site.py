@@ -65,8 +65,8 @@ POSTS = ['03_베어링에서 소리가 나요.md', '07_정품과 모조품, 어�
 EN_DIR = '영어판'
 EN_POSTS = ['03_Bearing Noise.md', '07_Counterfeit Bearings.md', '06_Discontinued Bearings.md', '05_Bearing Interchange.md', '17_Wind Turbine Bearings.md', '11_How to Read Bearing Numbers.md', '16_History of Bearings.md']
 EN_PAGES = [
-    ('About.md', 'about', 'ROVIA TECH is a bearing company in Seoul, Korea. Our blog explains bearings from 30 years in the field.'),
-    ('Contact.md', 'contact', 'Ask us for a bearing quote, a cross-reference between brands, or help finding a discontinued bearing.'),
+    ('About.md', 'about', 'ROVIA TECH is a bearing company in Seoul, Korea, with more than 30 years in the bearing trade.'),
+    ('Contact.md', 'contact', 'Email inquiries about bearing quotes, cross-references between brands, and discontinued bearings.'),
     ('Privacy.md', 'privacy', 'How the ROVIA TECH Blog uses the information you send us.'),
 ]
 
@@ -90,8 +90,8 @@ LANG = {
                email='메일 주소', email_fallback='버튼을 눌러 주세요', owner='로비아테크',
                preview='미리보기 사이트예요 · 정식으로 열기 전이라 검색에는 나오지 않아요', preview_foot=' · 미리보기'),
     'en': dict(site='ROVIA TECH Blog', brand='ROVIA TECH <span>Blog</span>', locale='en_US',
-               intro=('Bearing know-how from 30 years in the bearing trade in Korea: '
-                      'how to read bearing numbers, why bearings fail, and where bearings work.'),
+               intro=('Technical information from 30 years in the bearing trade in Korea: '
+                      'bearing numbers, causes of failure, interchange and applications.'),
                about='About', contact='Contact', privacy='Privacy Policy', switch='한국어', back='← All articles',
                cta='For a quote or a replacement, send us the bearing number or a photo.',
                home_cta='For a quote or a replacement, send us the bearing number or a photo.', posts='Articles',

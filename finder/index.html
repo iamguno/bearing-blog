@@ -81,11 +81,18 @@ const clean=s=>toHalf(s).toUpperCase().replace(/^\s*(NSK|NTN|SKF|FAG|NACHI|KOYO|
 const size=x=>`${x}<small> mm</small>`;
 const seriesOf=n=>n.length===4?n.slice(0,2):null;
 
+function whole(p){
+  if(!p) return [];
+  for(const k of KEYS) if(p.startsWith(k)){const r=whole(p.slice(k.length)); if(r) return [k,...r]}
+  return null;
+}
 function split(s){
   const got=[],unk=[];
   s.split(/[\s\-\/.,]+/).filter(Boolean).forEach(p=>{
-    while(p){const k=KEYS.find(k=>p.startsWith(k)&&(p.length===k.length||KEYS.some(x=>p.slice(k.length).startsWith(x))));
-      if(!k){unk.push(p);break} got.push(k);p=p.slice(k.length)}
+    const all=whole(p); if(all){got.push(...all);return}
+    while(p){const k=KEYS.find(k=>p.startsWith(k)), rest=k?p.slice(k.length):'';
+      if(!k||(rest&&k!=='ZZ'&&k!=='2Z'&&!KEYS.some(x=>rest.startsWith(x)))){unk.push(p);break}
+      got.push(k);p=rest}
   });
   return {got,unk};
 }
