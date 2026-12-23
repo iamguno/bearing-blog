@@ -150,3 +150,33 @@ summary { cursor: pointer; font-weight: 700; color: var(--brand); }
   .site-header .inner { flex-wrap: wrap; }
   .site-header nav a { margin-left: 0; margin-right: 14px; }
 }
+
+/* 고장 진단 */
+.dx .lead{margin-bottom:8px}
+.dx .diag fieldset{margin:28px 0 0;padding:0;border:0;min-width:0}
+.dx .diag legend{padding:0;margin-bottom:10px;font-size:20px;font-weight:700;color:var(--strong)}
+.dx .hint{margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--muted)}
+.dx .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.dx .opt{display:flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid #9aa5b8;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.45;text-align:left;word-break:keep-all;cursor:pointer}
+.dx .opt:hover{background:var(--soft)}
+.dx .opt[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.dx button:focus-visible,.dx a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.dx .pics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.dx .pics .opt{flex-direction:column;align-items:stretch;gap:8px;padding:10px}
+.dx .pics svg{display:block;width:100%;height:auto}
+.dx .btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+.dx .go{width:100%;margin-top:28px;padding:14px}
+.dx #result{outline:0;scroll-margin-top:12px}
+.dx .verdict{margin-top:36px;padding:18px 20px;border-radius:12px}
+.dx .verdict h2{margin:0 0 6px;font-size:25px;color:inherit}.dx .verdict p{margin:0}
+.dx .stop{background:#b42318;color:#fff}.dx .soon{background:var(--warn-bg);color:#6b4600}.dx .ok{background:#e6f4ea;color:#1c5a31}
+.dx .causes{padding:0;list-style:none;counter-reset:c}
+.dx .causes>li{margin:0;padding:20px 0;border-top:1px solid var(--line);counter-increment:c}
+.dx .causes h3{margin:0 0 6px}.dx .causes h3::before{content:counter(c) ". "}
+.dx .causes p{margin-bottom:8px}.dx .hit{font-size:15px;font-weight:700;color:var(--link)}
+.dx .causes ul{margin-bottom:10px}.dx .causes li li{margin:2px 0}
+.dx .lab{margin:12px 0 2px!important;font-size:15px;font-weight:700;color:var(--strong)}
+.dx pre{margin:0 0 12px;padding:14px 16px;border-radius:10px;background:var(--soft);font:inherit;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.dx .plain{padding:10px 12px;border:0;background:none;color:var(--link);font:inherit;font-weight:700;cursor:pointer}
+.dx .src{margin-top:28px;font-size:14px;line-height:1.7;color:var(--muted)}
+.dx .more-help{margin-top:22px}

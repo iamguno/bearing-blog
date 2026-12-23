@@ -53,9 +53,10 @@ PAGES = [
 # 도구 페이지: (원고 폴더의 '도구' 안 틀 html, 언어별 문구 json, 주소). 틀의 [[이름]] 자리에 언어별 문구가 들어간다.
 # 베어링을 더하려면 틀의 DATA만 고치면 두 언어에 함께 들어간다. 문구 안에는 작은따옴표(') 대신 ’를 쓴다.
 # 검색어는 애널리틱스의 view_search_results 이벤트(검색어)로 센다. '없음'(영어 not listed)은 아직 없는 번호,
-# '치수'(size)는 치수로 찾은 것, 끝의 (en)은 영어판에서 찾은 것.
+# '진단'은 고장 진단에서 결과를 본 증상, '치수'(size)는 치수로 찾은 것, 끝의 (en)은 영어판에서 찾은 것.
 TOOLS_DIR = '도구'
-TOOLS = [('번호 검색기 틀.html', '번호 검색기 문구.json', 'finder')]
+TOOLS = [('번호 검색기 틀.html', '번호 검색기 문구.json', 'finder'),
+         ('고장 진단 틀.html', '고장 진단 문구.json', 'diagnosis')]   # 문구에 en이 없으면 한국어로만 만든다
 
 # 첫 화면에 보이는 순서
 POSTS = ['03_베어링에서 소리가 나요.md', '07_정품과 모조품, 어떻게 가려낼까.md', '06_단종된 베어링, 어디서 구하나요.md', '05_같은 베어링인데 회사마다 번호가 달라요.md', '17_풍력발전기의 거대한 날개를 받치는 베어링.md', '11_베어링 번호 읽는 법.md', '16_통나무에서 볼 베어링까지.md']
@@ -202,6 +203,10 @@ LANG_HINT_HTML = '''<div class="lang-hint" id="lang-hint" hidden data-nosnippet 
 })();
 </script>
 '''
+
+
+def tools_in(lang):
+    return [t for t in TOOLS if lang in TOOL_TEXT[t[2]]]
 
 
 def esc(s):
@@ -387,7 +392,7 @@ def page(title, desc, body_html, depth, og_image, path, og_type='article', lang=
                       else ('Some of our articles are also in English.', 'See English articles →'))
         hint = (LANG_HINT_HTML.replace('@@TEXT@@', text).replace('@@LINK@@', link)
                 .replace('@@HREF@@', esc(switch or './')))
-    tool_nav = ''.join(f'<a href="{home}{s}/">{esc(TOOL_TEXT[s][lang]["nav"])}</a>' for _, _, s in TOOLS)
+    tool_nav = ''.join(f'<a href="{home}{s}/">{esc(TOOL_TEXT[s][lang]["nav"])}</a>' for _, _, s in tools_in(lang))
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -513,18 +518,20 @@ def size_tables(data, t):
 def render_tools(lang, src, out, first_image):
     L, paths = LANG[lang], []
     prefix = 'en/' if lang == 'en' else ''
-    for name, _, slug in TOOLS:
+    for name, _, slug in tools_in(lang):
         t = TOOL_TEXT[slug][lang]
         frag = open(os.path.join(src, TOOLS_DIR, name), encoding='utf-8').read()
         i = frag.index('<script>')
-        frag = frag[:i] + re.sub(r'\s*//[^\n]*', '', frag[i:])     # 작업용 설명은 뺀다
-        data = json.loads(re.search(r'const DATA=(\{.*?\});', frag).group(1))
+        frag = frag[:i] + re.sub(r'\s*(?<!:)//[^\n]*', '', frag[i:])     # 작업용 설명은 뺀다
+        m = re.search(r'const DATA=(\{.*?\});', frag)
+        data = json.loads(m.group(1)) if m else {}
         frag = re.sub(r'\[\[(\w+)\]\]', lambda m: t[m.group(1)], frag)
         cta = f'<div class="cta"><p>{esc(L["home_cta"])}</p>{mail_button(L["subject"] + L["general"], "../contact/", lang)}</div>'
-        frag = frag.replace('@@TABLES@@', size_tables(data, t)).replace('@@CTA@@', cta)
+        frag = frag.replace('@@TABLES@@', size_tables(data, t) if data else '').replace('@@CTA@@', cta)
         path = f'{prefix}{slug}/'
         doc = page(f'{t["title"]} | {L["site"]}', t['desc'], f'<h1>{esc(t["title"])}</h1>\n' + frag, 2 if prefix else 1,
-                   first_image, path, og_type='website', lang=lang, alt={'ko': f'{slug}/', 'en': f'en/{slug}/'})
+                   first_image, path, og_type='website', lang=lang, 
+                   alt={l: ('en/' if l == 'en' else '') + f'{slug}/' for l in TOOL_TEXT[slug]})
         check(doc, f'{name} ({lang})')
         os.makedirs(os.path.join(out, path))
         open(os.path.join(out, path, 'index.html'), 'w', encoding='utf-8').write(doc)
@@ -538,7 +545,7 @@ def render_home(lang, cards, out, first_image):
     contact = 'contact/'
     home_cta = (f'<div class="cta"><p>{esc(L["home_cta"])}</p>'
                 f'{mail_button(L["subject"] + L["general"], contact, lang)}</div>' if SITE_OPEN else '')
-    tool_link = ''.join(f'<p><a class="btn" href="{s}/">{esc(TOOL_TEXT[s][lang]["title"])}</a></p>' for _, _, s in TOOLS)
+    tool_link = ''.join(f'<p><a class="btn" href="{s}/">{esc(TOOL_TEXT[s][lang]["title"])}</a></p>' for _, _, s in tools_in(lang))
     body = (f'<section class="hero"><h1>{esc(L["site"])}</h1><p>{esc(L["intro"])}</p>{tool_link}</section>\n'
             '<section class="cards">' + ''.join(cards) + '</section>\n'
             f'<p class="more">{esc(L["more"])}</p>\n' + home_cta)
