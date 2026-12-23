@@ -7,13 +7,13 @@
 <meta name="naver-site-verification" content="fee8d032d96fe8d049fef2ab432df04f8d8b290f">
 <script>(function(){if(location.hostname!=='blog.roviatech.co.kr'){return;}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-C03R1C6F9V';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','G-C03R1C6F9V');})();</script>
 <title>베어링 고장 진단 | 로비아테크 블로그</title>
-<meta name="description" content="베어링에서 소리가 나거나 뜨거우면 증상을 골라 보세요. 의심할 원인과 확인할 순서, 바로 멈춰야 하는지를 알려 드려요.">
+<meta name="description" content="베어링의 소리, 온도, 그리스 상태와 손상 자국으로 원인을 좁히는 점검표입니다. 발생 시점별 점검 대상과 그리스 양, 가열 온도 기준을 제조사 자료와 함께 정리했습니다.">
 <link rel="canonical" href="https://blog.roviatech.co.kr/diagnosis/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="로비아테크 블로그">
 <meta property="og:title" content="베어링 고장 진단 | 로비아테크 블로그">
-<meta property="og:description" content="베어링에서 소리가 나거나 뜨거우면 증상을 골라 보세요. 의심할 원인과 확인할 순서, 바로 멈춰야 하는지를 알려 드려요.">
+<meta property="og:description" content="베어링의 소리, 온도, 그리스 상태와 손상 자국으로 원인을 좁히는 점검표입니다. 발생 시점별 점검 대상과 그리스 양, 가열 온도 기준을 제조사 자료와 함께 정리했습니다.">
 <meta property="og:image" content="https://blog.roviatech.co.kr/images/discontinued-bearings-1.jpg">
 <meta property="og:url" content="https://blog.roviatech.co.kr/diagnosis/">
 <link rel="stylesheet" href="../assets/style.css">
@@ -38,121 +38,109 @@
 <main>
 <h1>베어링 고장 진단</h1>
 <div class="dx">
-<p class="lead">증상을 고르면 의심할 원인과 확인할 순서를 알려 드려요.</p>
-<div class="diag" id="app"></div>
-<div id="result" tabindex="-1"></div>
-<p class="src">증상만으로 원인을 확정할 수는 없어요. 분해와 수리는 전원을 차단하고, 해당 설비를 아는 사람이 하세요.</p>
+<p>베어링은 대개 소리나 온도로 먼저 이상을 알립니다. 아래 표에서 지금 증상과 가까운 줄을 찾고, 오른쪽에 적힌 원인부터 확인합니다. 증상 하나에 원인이 여럿인 경우가 많으므로 표만으로 원인을 확정할 수는 없습니다.</p>
+<p class="jump"><a href="#stop">바로 세울 때</a> <a href="#running">운전 중 증상</a> <a href="#when">발생 시점</a> <a href="#damage">손상 자국</a> <a href="#cause">원인별 점검</a></p>
+
+<h2 id="stop">바로 세울 때</h2>
+<p>시동 후 온도는 보통 1~2시간 안에 일정해집니다. 그 뒤에도 계속 오르거나 갑자기 뛰면 운전을 멈추고 점검해야 합니다.<sup><a href="#r1">1</a></sup> 축이 눈에 띄게 흔들릴 때, 소리가 하루 사이에 뚜렷이 커졌을 때, 타는 냄새나 연기가 날 때도 바로 세워야 합니다.</p>
+
+<h2 id="running">운전 중 증상</h2>
+<table class="sym">
+<thead><tr><th scope="col">증상</th><th scope="col">의심할 상태와 원인</th></tr></thead>
+<tbody>
+<tr class="g"><th colspan="2" scope="colgroup">소리</th></tr>
+<tr><td>회전에 맞춰 드르륵거림</td><td>궤도면(볼이 구르는 면)의 흠집이나 녹<br><a href="#c-mount">설치</a> <a href="#c-water">수분</a> <a href="#c-dirt">이물질</a></td></tr>
+<tr><td>회전에 맞춰 크게 두드림</td><td>박리. 궤도면이 떨어져 나간 상태로, 교체 대상<br><a href="#c-load">하중·정렬</a> <a href="#c-lube">윤활</a></td></tr>
+<tr><td>멀리서 들리는 사이렌 같은 울림</td><td>궤도면의 압흔(눌린 자국)<br><a href="#c-mount">설치</a> <a href="#c-vib">정지 중 진동</a></td></tr>
+<tr><td>모래가 갈리는 듯 불규칙함</td><td>이물질 침입<br><a href="#c-dirt">이물질</a></td></tr>
+<tr><td>둔한 북소리</td><td>끼워맞춤이 헐겁거나 내부 틈새가 큼<br><a href="#c-fit">끼워맞춤·틈새</a></td></tr>
+<tr><td>크고 날카로운 금속음</td><td>윤활 불량, 틈새 부족, 과하중<br><a href="#c-lube">윤활</a> <a href="#c-fit">끼워맞춤·틈새</a> <a href="#c-load">하중·정렬</a></td></tr>
+<tr><td>추운 날 끽끽거림</td><td>그리스를 쓰는 원통 롤러 베어링에서 흔하며, 대개 손상으로 이어지지 않음</td></tr>
+<tr class="g"><th colspan="2" scope="colgroup">온도</th></tr>
+<tr><td>그리스를 넣은 뒤 올라감</td><td>과다 충전으로 그리스가 휘저어지며 발열<br><a href="#c-lube">윤활</a></td></tr>
+<tr><td>베어링을 바꾼 뒤 올라감</td><td>틈새 부족, 설치 불량, 씰 마찰<br><a href="#c-fit">끼워맞춤·틈새</a> <a href="#c-mount">설치</a></td></tr>
+<tr><td>쓰던 중에 올라감</td><td>윤활 부족이나 열화, 과하중, 크리프<br><a href="#c-lube">윤활</a> <a href="#c-load">하중·정렬</a> <a href="#c-fit">끼워맞춤·틈새</a></td></tr>
+<tr class="g"><th colspan="2" scope="colgroup">회전 상태 <span>전원을 차단하고 확인</span></th></tr>
+<tr><td>손으로 돌리면 한곳에서 걸림</td><td>궤도면이나 볼의 손상, 이물질<br><a href="#c-dirt">이물질</a> <a href="#c-mount">설치</a></td></tr>
+<tr><td>전체가 뻑뻑함</td><td>틈새 부족, 비스듬한 설치<br><a href="#c-fit">끼워맞춤·틈새</a> <a href="#c-mount">설치</a></td></tr>
+<tr><td>진동이 커짐</td><td>박리, 압흔, 헐거운 끼워맞춤. 축의 불균형이나 커플링 정렬처럼 베어링 밖의 원인도 있음<br><a href="#c-load">하중·정렬</a> <a href="#c-fit">끼워맞춤·틈새</a></td></tr>
+<tr class="g"><th colspan="2" scope="colgroup">그리스</th></tr>
+<tr><td>검게 변하거나 쇳가루가 섞임</td><td>내부 마모<br><a href="#c-lube">윤활</a> <a href="#c-dirt">이물질</a></td></tr>
+<tr><td>우윳빛으로 뿌옇게 됨</td><td>수분 혼입<sup><a href="#r5">5</a></sup><br><a href="#c-water">수분</a></td></tr>
+</tbody></table>
+
+<h2 id="when">발생 시점</h2>
+<p>같은 소리라도 언제 시작됐는지에 따라 살펴볼 곳이 달라집니다. NSK는 시점별 점검 대상을 이렇게 나눕니다.<sup><a href="#r2">2</a></sup></p>
+<table class="mx">
+<thead><tr><th scope="col">이상이 나타난 때</th><th scope="col">윤활</th><th scope="col">설치</th><th scope="col">축·<br>하우징</th><th scope="col">이물·<br>수분</th><th scope="col">선정·<br>제품</th></tr></thead>
+<tbody>
+<tr><th scope="row">베어링 설치 직후</th><td>●</td><td>●</td><td>●</td><td></td><td>●</td></tr>
+<tr><th scope="row">정기 분해 점검 뒤</th><td>●</td><td>●</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">윤활제 보충 뒤</th><td>●</td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">축·하우징 수리 뒤</th><td>●</td><td>●</td><td>●</td><td></td><td></td></tr>
+<tr><th scope="row">정상 운전 중</th><td>●</td><td>●</td><td></td><td>●</td><td></td></tr>
+</tbody></table>
+
+<h2 id="damage">손상 자국</h2>
+<p>떼어 낸 베어링은 씻기 전에 봅니다. 남은 그리스의 양과 색도 단서이고, 씻으면 사라집니다. 볼이 지나간 자리가 고르게 흐려진 것은 정상적인 운전 흔적입니다.</p>
+<figure><img src="../images/diagnosis-1.jpg" alt="원뿔 모양 강철 부품의 경사면이 거칠게 패여 떨어져 나간 모습" width="960" height="720"><figcaption>박리. 자전거 허브의 콘에서 볼이 구르던 면이 떨어져 나갔습니다. 사진: <a href="https://commons.wikimedia.org/wiki/File:FailedBearing.jpg">Ben pcc, 위키미디어 공용</a>, 퍼블릭 도메인</figcaption></figure>
+<table class="sym">
+<thead><tr><th scope="col">보이는 모습</th><th scope="col">손상 이름과 원인</th></tr></thead>
+<tbody>
+<tr><td>비늘처럼 떨어져 나감</td><td>박리(flaking). 피로가 쌓여 생기지만, 예상보다 이르면 과하중, 정렬 불량, 윤활 불량, 압흔을 의심<br><a href="#c-load">하중·정렬</a> <a href="#c-lube">윤활</a></td></tr>
+<tr><td>볼 간격대로 눌림</td><td>압흔(brinelling). 끼울 때의 충격이나 지나친 정하중<br><a href="#c-mount">설치</a></td></tr>
+<tr><td>볼 간격대로 닳음</td><td>거짓 브리넬링(false brinelling). 멈춘 상태에서 받은 진동<br><a href="#c-vib">정지 중 진동</a></td></tr>
+<tr><td>작은 자국이 흩어짐</td><td>이물질 압흔<br><a href="#c-dirt">이물질</a></td></tr>
+<tr><td>끼운 면에 적갈색 가루</td><td>프레팅(fretting). 헐거운 끼워맞춤<br><a href="#c-fit">끼워맞춤·틈새</a></td></tr>
+<tr><td>일정한 간격의 줄무늬</td><td>전식(electrical erosion). 베어링으로 흐른 전류<br><a href="#c-elec">전류</a></td></tr>
+<tr><td>청자색 변색</td><td>과열. 심하면 녹아 붙는 소착으로 진행<br><a href="#c-lube">윤활</a></td></tr>
+</tbody></table>
+<div class="pair">
+<figure><img src="../images/diagnosis-2.jpg" alt="강철 축 끝의 끼움면에 적갈색 녹이 번진 모습" width="640" height="480"><figcaption>축 끼움면의 프레팅. 사진: <a href="https://commons.wikimedia.org/wiki/File:Corrosion_de_contact_sur_un_bout_d%27arbre_01.jpg">Jean-Jacques Milan, 위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>
+<figure><img src="../images/diagnosis-3.jpg" alt="왼쪽은 가운데가 끊긴 타원형 거짓 브리넬링 자국, 오른쪽은 양 끝이 검게 변한 프레팅 부식 자국" width="960" height="228"><figcaption>확대한 접촉 자국. 왼쪽이 거짓 브리넬링, 오른쪽이 프레팅 부식입니다. 원본에서 사진 부분만 잘랐습니다. <a href="https://commons.wikimedia.org/wiki/File:Fretting_And_FalseBrinelling_Schwack_Byckov.png">Prigge·Schwack·Byckov, 위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+
+<h2 id="cause">원인별 점검</h2>
+<h3 id="c-lube">윤활</h3>
+<p>마지막으로 보충한 날짜, 그리스 이름, 넣은 양을 확인합니다. 그리스는 보통 하우징 안 빈 공간의 1/3~1/2을 채웁니다. 더 넣으면 휘저어지면서 열이 나고 그리스가 변질됩니다. 저속에서는 2/3 이상 채우기도 하므로 설비 설명서의 양이 우선입니다. 보충할 때는 처음 넣은 것과 같은 제품을 씁니다.<sup><a href="#r3">3</a></sup></p>
+<h3 id="c-dirt">이물질</h3>
+<p>씰이 찢어지거나 빠지지 않았는지, 그리스 주입구와 작업대가 깨끗했는지 봅니다. 단단한 입자가 남긴 압흔은 박리의 시작점이 됩니다. 들어온 경로를 막지 않고 베어링만 바꾸면 같은 고장이 반복됩니다.</p>
+<h3 id="c-mount">설치</h3>
+<p>축에 억지로 끼울 때는 내륜을, 하우징에 억지로 끼울 때는 외륜을 눌러야 합니다. 반대쪽을 누르거나 치면 그 힘이 볼을 거쳐 궤도면에 자국을 냅니다. 기름에 데워 끼운다면 기름 온도는 100℃를 넘기지 않습니다. 베어링이 120℃를 넘으면 경도가 떨어집니다.<sup><a href="#r4">4</a></sup></p>
+<h3 id="c-fit">끼워맞춤·틈새</h3>
+<p>축이 도는 일반적인 기계에서는 내륜을 억지 끼워맞춤, 외륜을 헐거운 끼워맞춤으로 합니다.<sup><a href="#r4">4</a></sup> 너무 조이면 내부 틈새가 줄어 열이 나고, 너무 헐거우면 링이 미끄러지는 크리프가 생겨 축까지 닳습니다. 축 지름을 여러 곳에서 재고, 교체한 베어링의 틈새 기호(C3 등)가 전과 같은지 확인합니다. 이미 닳은 축에 새 베어링만 끼우면 오래가지 못합니다.</p>
+<h3 id="c-load">하중·정렬</h3>
+<p>벨트 장력, 커플링 정렬, 축의 휨을 확인합니다. 운전 흔적이 궤도면 한쪽에 치우쳤거나 비스듬하면 정렬 불량을 의심합니다. 최근에 부하나 속도를 올렸다면 베어링 선정부터 다시 검토해야 합니다.</p>
+<h3 id="c-water">수분</h3>
+<p>물이 튀는 자리인지, 정지 중에 온도 차로 이슬이 맺히는지 봅니다. 예비 베어링은 바닥에서 30cm 이상 띄워 습도 65% 미만, 20℃ 안팎에 보관합니다.<sup><a href="#r6">6</a></sup></p>
+<h3 id="c-elec">전류</h3>
+<p>인버터로 돌리는 전동기에서 먼저 의심합니다. 베어링만 바꾸면 재발하므로 축전압과 접지 상태를 전기 담당자와 확인하고, 절연 베어링이나 축 접지를 검토합니다.</p>
+<h3 id="c-vib">정지 중 진동</h3>
+<p>예비 전동기가 가동 중인 기계 옆에 오래 서 있었는지, 축을 고정하지 않고 운송했는지 확인합니다.</p>
+
+<h2>떼어 내기 전에 남길 것</h2>
+<p>베어링 번호, 끼워진 방향과 위치, 회전 속도, 마지막 윤활 날짜, 이상이 시작된 때를 적고 사진을 찍어 둡니다. JTEKT도 분해 전에 설치 방향과 위치를 기록하고, 세척 전에 윤활제를 채취하라고 안내합니다.<sup><a href="#r7">7</a></sup> 번호가 지워졌다면 <a href="../finder/">번호 검색기</a>에서 치수로 찾을 수 있습니다.</p>
+
+<h2>참고 자료</h2>
+<ol class="refs">
+<li id="r1">JTEKT, <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/15-4000.html">Test run (시운전 점검)</a>. 소리와 온도 항목</li>
+<li id="r2">NSK, <a href="https://www.nsk.com/tools-resources/abc-bearings/damage-and-countermeasures/">Bearing Damage and Countermeasures</a>. 발생 시점과 손상 항목</li>
+<li id="r3">JTEKT, <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/12-1000.html">Lubrication (윤활)</a></li>
+<li id="r4">JTEKT, <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/15-3000.html">Bearing mounting (설치)</a></li>
+<li id="r5">Reliability Solutions, <a href="https://reliabilitysolutions.net/articles/water-in-bearing-grease-how-it-destroys-film-strength-and-what-to-do-about-it/">Water in Bearing Grease</a></li>
+<li id="r6">JTEKT, <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/15-2000.html">Storage of bearings (보관)</a></li>
+<li id="r7">JTEKT, <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/15-5000.html">Bearing dismounting (분해)</a>, <a href="https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/15-6000.html">Maintenance and inspection (점검)</a></li>
+</ol>
 </div>
 <div class="cta"><p>베어링을 찾거나 고장으로 고민이면 번호나 사진만 보내 주세요.</p><a class="btn" href="../contact/" data-mail data-lang="ko" data-u="iamguno" data-d="naver.com" data-s="[블로그 문의] 견적·상담">견적 문의하기</a></div>
 <script>
 (function(){
-const KOYO=['JTEKT(코요) 시운전 점검','https://koyo.jtekt.co.jp/en/support/bearing-knowledge/15-4000.html'];
-const NSK=['NSK 손상과 대책','https://www.nsk.com/tools-resources/abc-bearings/damage-and-countermeasures/'];
-const WATER=['Reliability Solutions 그리스와 물','https://reliabilitysolutions.net/articles/water-in-bearing-grease-how-it-destroys-film-strength-and-what-to-do-about-it/'];
-const NSKI=['NSK 운전 점검','https://www.nsk.com/am-en/tools-resources/bearings/maintenance/operation-inspection/'];
-const CAUSE={
- lube:{t:'기름 부족, 또는 맞지 않는 그리스',w:'기름막이 얇아지면 쇠끼리 닿아 소리와 열이 나요.',c:['마지막으로 그리스를 넣은 날과 종류','그리스가 마르거나 굳거나 검게 변했는지'],d:'설비 설명서에 적힌 종류와 양으로 보충하세요. 종류가 다른 그리스는 섞지 마세요. 보충한 뒤 조용해졌다가 며칠 만에 다시 소리가 나면 이미 상했을 수 있어요.'},
- over:{t:'그리스를 너무 많이 넣음',w:'그리스가 가득 차면 휘젓는 힘이 커져서 열이 나요.',c:['최근에 넣은 양','그리스가 밖으로 밀려 나왔는지'],d:'설명서의 양에 맞게 빼내고, 온도가 내려가는지 보세요.'},
- dirt:{t:'먼지나 쇳가루가 들어감',w:'단단한 알갱이가 구르는 길을 찍고 긁어요. 그 자국에서 쇠가 떨어져 나가기도 해요.',c:['덮개(씰)가 찢어지거나 빠졌는지','그리스를 손끝으로 비볐을 때 알갱이가 있는지 (멈춘 뒤에)'],d:'베어링을 바꾸고 덮개와 주변을 청소하세요. 들어온 길을 막지 않으면 되풀이돼요.'},
- dent:{t:'구르는 길에 흠이나 눌린 자국',w:'볼이 흠을 지날 때마다 부딪쳐서 규칙적인 소리가 나요.',c:['소리 간격이 도는 속도를 따라 바뀌는지','전원을 차단하고 손으로 돌렸을 때 같은 곳에서 걸리는지'],d:'흠은 저절로 없어지지 않아요. 바꿀 베어링을 준비하세요.'},
- flake:{t:'쇠가 비늘처럼 떨어져 나감 (박리)',w:'오래 써서 지친 것일 수도 있고, 무리한 힘이나 기름 부족으로 일찍 생기기도 해요.',c:['쓴 기간이 예상보다 짧은지','그리스에 반짝이는 쇳조각이 있는지'],d:'베어링을 바꾸세요. 수명보다 일찍 생겼다면 아래 다른 원인도 함께 확인하세요.'},
- tight:{t:'안쪽 틈새가 너무 작음',w:'축에 너무 꽉 끼우면 안쪽 고리가 늘어나 볼이 움직일 틈이 줄어요.',c:['축과 하우징의 실제 치수','전에 쓰던 것과 틈새 기호(C3 등)가 같은지'],d:'끼워맞춤과 틈새 기호를 다시 확인하세요. 기호만 다른 베어링을 끼웠다면 이것부터 보세요.'},
- loose:{t:'헐겁게 끼워졌거나 틈새가 너무 큼',w:'고리가 제자리에서 조금씩 미끄러지면서 축이나 하우징을 닳게 해요.',c:['축과 하우징의 닿는 면이 닳았거나 색이 변했는지','축 지름을 쟀을 때 도면 치수와 맞는지'],d:'축이 닳았다면 베어링만 바꿔서는 해결되지 않아요. 축과 하우징부터 고치세요.'},
- mount:{t:'끼울 때 생긴 문제',w:'한쪽 고리를 끼우면서 반대쪽 고리를 치면, 그 힘이 볼을 지나 자국을 남겨요.',c:['망치로 직접 쳤는지','축에 끼울 때 안쪽 고리를, 하우징에 끼울 때 바깥 고리를 눌렀는지','비스듬히 들어가지 않았는지'],d:'자국이 났다면 새 베어링으로 바꾸고, 꽉 끼는 쪽 고리만 눌러 끼우세요.'},
- align:{t:'축이 휘었거나 중심이 어긋남',w:'힘이 한쪽으로 쏠려 그 자리만 빨리 상해요.',c:['축의 휨과 양쪽 베어링 자리의 중심','커플링이나 벨트를 최근에 만졌는지','닳은 자국이 한쪽으로 치우쳤는지'],d:'중심을 다시 맞춘 뒤에 베어링을 바꾸세요.'},
- load:{t:'힘이 너무 많이 걸림',w:'무게나 벨트 장력, 미리 죄는 힘(예압)이 지나치면 열이 나고 빨리 상해요.',c:['벨트를 너무 팽팽하게 당기지 않았는지','최근에 작업량이나 속도를 올렸는지'],d:'힘을 원래대로 줄여 보고, 그대로 써야 한다면 베어링 선정을 다시 검토하세요.'},
- water:{t:'물기로 생긴 녹',w:'녹슨 자리를 볼이 지나가면 흠과 똑같이 소리가 나요.',c:['물이 튀거나 습한 곳인지','기계가 식을 때 안에 이슬이 맺힐 수 있는지','덮개(씰)가 온전한지'],d:'녹이 구르는 길까지 번졌으면 바꾸세요. 세워 둘 때의 습기도 막아야 해요.'},
- elec:{t:'베어링으로 전기가 흐름 (전식)',w:'작은 불꽃이 쇠를 조금씩 녹여 빨래판 같은 줄무늬를 만들어요. 모터, 특히 인버터를 쓰는 모터에서 의심해요.',c:['인버터로 돌리는 모터인지','축과 몸통의 접지 상태 (전기 담당자에게)'],d:'베어링만 바꾸면 또 생겨요. 접지나 절연 베어링 같은 전기 쪽 대책을 함께 세우세요.'},
- vibe:{t:'멈춘 채로 오래 떨림',w:'돌지 않는 베어링도 옆 기계의 진동을 계속 받으면 볼이 닿은 자리가 닳아요.',c:['옆에 계속 도는 기계가 있는지','오래 세워 뒀거나 먼 길을 옮겨 온 기계인지'],d:'자국이 났으면 바꾸세요. 예비 기계는 진동을 피해 두고, 옮길 때는 축을 고정하세요.'},
- cold:{t:'추위로 뻣뻣해진 그리스',w:'그리스를 넣은 원통 롤러 베어링은 추울 때 끽끽거리기 쉬워요. 이것만으로 크게 상하는 일은 드물어요.',c:['날이 풀리거나 기계가 데워지면 사라지는지'],d:'따뜻해져도 계속 나면 그리스 종류와 양을 확인하세요.'}
-};
-const SYM=[
- {id:'noise',t:'소리가 나요',q:'어떤 소리에 가까워요?',src:[KOYO,NSK],o:[
-  ['드르륵, 딱딱. 규칙적으로 나요','구르는 길에 흠이나 녹이 있을 때 나는 소리',['dent','water','mount','flake'],1],
-  ['망치로 치듯 크고 규칙적이에요','쇠가 떨어져 나갔을 때 나는 소리',['flake','load','align','lube'],1],
-  ['멀리서 나는 사이렌처럼 웅웅거려요','볼에 눌린 자국이 있을 때 나는 소리',['mount','vibe','dent'],1],
-  ['모래가 섞인 듯 불규칙해요','이물질이 들어갔을 때 나는 소리',['dirt','lube','loose','dent'],1],
-  ['둥둥, 북 치는 소리예요','헐거울 때 나는 소리',['loose','mount'],1],
-  ['날카롭고 큰 쇳소리예요','기름이 모자라거나 너무 꽉 낄 때 나는 소리',['lube','tight','mount','load'],1],
-  ['끽끽거려요','기름막이 고르지 않을 때 나는 소리',['cold','lube'],0]]},
- {id:'heat',t:'뜨거워요',q:'온도가 어떻게 변해요?',note:'손으로 만지지 말고 온도계로 재세요.',src:[KOYO,NSK,NSKI],o:[
-  ['켠 지 두 시간이 안 됐고, 천천히 올라요','정상일 수 있는 온도 상승',['over','lube','tight'],0],
-  ['두 시간이 지나도 계속 올라요','멈춰야 하는 온도 상승',['lube','over','tight','load','mount'],2],
-  ['갑자기 뜨거워졌어요','멈춰야 하는 온도 상승',['lube','tight','load','dirt'],2],
-  ['전보다 뜨겁지만 더 오르지는 않아요','전과 달라진 온도',['over','lube','load','loose','tight'],1]]},
- {id:'move',t:'떨리거나 뻑뻑해요',q:'어떻게 움직여요?',note:'손으로 돌려 볼 때는 반드시 전원을 차단하세요.',src:[KOYO,NSK],o:[
-  ['돌 때 떨림이 커졌어요','움직임이 거칠어진 상태',['flake','align','loose','dirt'],1],
-  ['손으로 돌리면 중간중간 걸려요','구르는 길에 흠이나 이물질이 있는 상태',['dent','dirt','mount'],1],
-  ['손으로 돌리면 전체가 뻑뻑해요','너무 꽉 끼거나 마찰이 큰 상태',['tight','mount','over','lube'],1],
-  ['축을 잡으면 덜컥거려요','헐거워진 상태',['loose','flake','dirt'],2]]},
- {id:'grease',t:'그리스가 이상해요',q:'그리스가 어떤 모습이에요?',src:[NSK,KOYO,WATER],o:[
-  ['검거나 쇳가루가 섞였어요','속이 닳고 있을 수 있는 상태',['lube','dirt','flake'],1],
-  ['뿌옇거나 물이 섞였어요','물이 들어간 것으로 보이는 상태',['water','dirt'],1],
-  ['말랐거나 굳었어요','그리스가 수명을 다한 상태',['lube','load'],1],
-  ['밖으로 새어 나와요','넘치거나 덮개가 상한 상태',['over','dirt'],1]]},
- {id:'mark',t:'뜯어 보니 자국이 있어요',q:'어느 그림과 비슷해요?',src:[NSK],pic:1,o:[
-  ['비늘처럼 벗겨졌어요','박리로 쇠가 떨어져 나간 자국',['load','align','lube','dirt','mount'],3,'flake'],
-  ['빨래판 같은 줄무늬예요','전식 줄무늬',['elec','vibe'],3,'flute'],
-  ['볼 간격대로 찍혔어요','충격이나 진동으로 난 자국',['mount','vibe','load'],3,'pitch'],
-  ['작게 찍힌 곳이 흩어져 있어요','이물질에 찍힌 자국',['dirt'],3,'dots'],
-  ['푸르거나 보랏빛으로 변했어요','열로 색이 변한 흔적',['lube','tight','load'],3,'blue'],
-  ['붉은 갈색 가루나 얼룩이 있어요','미세하게 닳은 흔적(프레팅)이나 녹',['loose','water','vibe'],3,'rust']]}
-];
-const WHEN=[['새 베어링으로 바꾼 직후',['mount','tight','loose','lube','over','align']],['그리스를 넣은 뒤',['over','lube']],['축이나 주변 부품을 고친 뒤',['align','mount','tight','loose','lube']],['오래 세워 뒀다가 켠 뒤',['vibe','water','lube','cold']],['평소처럼 쓰던 중',['lube','dirt','flake','water']],['잘 모르겠어요',[]]];
-const RISK=['온도가 계속 올라요','소리가 하루가 다르게 커져요','축이 흔들려요','그리스가 시커멓게 새어 나와요','타는 냄새나 연기가 나요'];
-
-function pic(k){
- const steel='#dfe5ea',edge='#6c747d';let m='';
- if(k==='flake')m='<path d="M44 27l9-6 11 3 8-3 10 7-3 8-10 5-9-3-10 3-7-7z" fill="#7c858e"/><path d="M52 29l6-3 7 4-4 5-7 1z" fill="#5a626b"/>';
- if(k==='flute')for(let x=12;x<112;x+=7)m+=`<rect x="${x}" y="19" width="3.2" height="24" fill="#7c858e"/>`;
- if(k==='pitch')for(let x=18;x<112;x+=28)m+=`<ellipse cx="${x}" cy="31" rx="4.5" ry="8" fill="#7c858e"/>`;
- if(k==='dots')[[14,25],[26,37],[35,22],[47,33],[58,26],[63,39],[77,23],[84,35],[97,28],[106,38]].forEach(([x,y],i)=>m+=`<circle cx="${x}" cy="${y}" r="${i%3?1.7:2.6}" fill="#5a626b"/>`);
- if(k==='blue')m='<rect x="4" y="17" width="112" height="28" fill="#6f74b5"/><rect x="38" y="17" width="44" height="28" fill="#4d4a8c"/>';
- if(k==='rust')m='<path d="M10 24q12-7 22 0t24-2 20 4 30-3v17q-14 5-26 0t-24 2-22-3-24 1z" fill="#a4573a"/>';
- return `<svg viewBox="0 0 120 62" aria-hidden="true"><rect x="4" y="5" width="112" height="52" rx="3" fill="${steel}" stroke="${edge}"/><rect x="4" y="17" width="112" height="28" fill="#eef2f5"/>${m}<path d="M4 17h112M4 45h112" stroke="${edge}"/></svg>`}
-
-const st={s:null,o:null,w:null,r:new Set(),done:false},app=document.getElementById('app'),res=document.getElementById('result');
-const btn=(g,i,t,on,x='')=>`<button type="button" class="opt" data-g="${g}" data-i="${i}" aria-pressed="${on}">${x}<span>${t}</span></button>`;
-function causes(){
- const y=SYM[st.s],ids=y.o[st.o][2],tw=WHEN[st.w][1];
- return ids.map((id,i)=>({id,hit:tw.includes(id),v:(ids.length-i)+(tw.includes(id)?1.5:0)})).sort((a,b)=>b.v-a.v).slice(0,4)}
-function level(){const l=SYM[st.s].o[st.o][3];return l===3?3:(st.r.size?2:l)}
-const LV=[['지켜봐도 돼요','ok','날마다 같은 자리에서 소리와 온도를 적어 두세요. 나빠지면 멈추고 점검하세요.'],['가까운 정지 때 점검하세요','soon','그때까지 날마다 소리와 온도를 확인하세요. 뜨거워지거나 빠르게 나빠지면 바로 멈추세요.'],['지금 멈추세요','stop','안전한 순서로 기계를 세우고, 다시 켜기 전에 원인을 확인하세요.'],['그대로 다시 끼우지 마세요','soon','세척하거나 버리기 전에 사진을 찍고, 끼워져 있던 방향을 표시해 두세요. 원인을 찾는 단서가 돼요.']];
-function draw(){
- let h=`<fieldset><legend>어떤 증상이에요?</legend><div class="opts">${SYM.map((x,i)=>btn('s',i,x.t,st.s===i)).join('')}</div></fieldset>`;
- if(st.s!==null){const y=SYM[st.s];h+=`<fieldset><legend>${y.q}</legend>${y.note?`<p class="hint">${y.note}</p>`:''}<div class="opts ${y.pic?'pics':''}">${y.o.map((x,i)=>btn('o',i,x[0],st.o===i,y.pic?pic(x[4]):'')).join('')}</div></fieldset>`}
- if(st.o!==null)h+=`<fieldset><legend>언제부터 그랬어요?</legend><div class="opts">${WHEN.map((x,i)=>btn('w',i,x[0],st.w===i)).join('')}</div></fieldset>`;
- if(st.w!==null&&!SYM[st.s].pic)h+=`<fieldset><legend>지금 이런 일도 있어요?</legend><p class="hint">해당하는 것을 모두 고르세요. 없으면 바로 결과를 보세요.</p><div class="opts">${RISK.map((x,i)=>btn('r',i,x,st.r.has(i))).join('')}</div></fieldset>`;
- if(st.w!==null&&!st.done)h+='<button type="button" class="btn go" data-go>결과 보기</button>';
- app.innerHTML=h;
- res.innerHTML=st.done?result():'';
-}
-function summary(){const y=SYM[st.s],o=y.o[st.o];return ['[베어링 증상 기록]','증상: '+y.t+' / '+o[0],'시작: '+WHEN[st.w][0],st.r.size?'함께 있는 일: '+[...st.r].sort().map(i=>RISK[i]).join(', '):'','의심 원인: '+causes().map(c=>CAUSE[c.id].t).join(' / '),'베어링 번호: ','기계 이름과 도는 속도: '].filter(Boolean).join('\n')}
-function result(){
- const y=SYM[st.s],o=y.o[st.o],L=LV[level()];
- return `<div class="verdict ${L[1]}"><h2>${L[0]}</h2><p>${L[2]}</p></div>
- <h2>이것부터 의심해 보세요</h2><p>${o[1]}${/[가-힣]$/.test(o[1])&&(o[1].charCodeAt(o[1].length-1)-44032)%28?'이에요':'예요'}. 먼저 확인할 것부터 적었어요.</p>
- <ol class="causes">${causes().map(({id,hit})=>{const c=CAUSE[id];return `<li><h3>${c.t}</h3>${hit?'<p class="hit">시작된 때와도 맞아요</p>':''}<p>${c.w}</p><p class="lab">확인할 것</p><ul>${c.c.map(x=>`<li>${x}</li>`).join('')}</ul><p class="lab">할 일</p><p>${c.d}</p></li>`}).join('')}</ol>
- <h2>물어볼 때 이대로 보내세요</h2><pre id="sum">${summary()}</pre><button type="button" class="btn" data-copy>복사하기</button><button type="button" class="plain" data-reset>처음부터 다시</button>
- <p class="more-help">번호를 모르면 <a href="../finder/">번호 검색기</a>에서 치수로 찾을 수 있어요. 소리에 대한 설명은 <a href="../posts/bearing-noise/">베어링에서 소리가 나요</a>에 더 있어요.</p>
- <p class="src">참고: ${y.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')}. 순서는 이 자료들과 시작된 때를 바탕으로 정했고, 확률을 계산한 것은 아니에요.</p>`}
 const sent={};
-function count(){const y=SYM[st.s],k='진단 '+y.t+' / '+y.o[st.o][0];if(sent[k]||typeof window.gtag!=='function')return;sent[k]=1;window.gtag('event','view_search_results',{search_term:k})}
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const g=b.dataset.g,i=+b.dataset.i;
- if(g){
-  if(g==='s'){st.s=i;st.o=st.w=null;st.r.clear();st.done=false}
-  if(g==='o'){st.o=i}
-  if(g==='w')st.w=i;
-  if(g==='r')st.r.has(i)?st.r.delete(i):st.r.add(i);
-  draw();const f=app.querySelector(`[data-g="${g}"][data-i="${i}"]`);if(f)f.focus({preventScroll:true});
-  if((g==='s'||g==='o')&&!st.done){const n=app.querySelectorAll('fieldset');n[g==='s'?1:2].scrollIntoView({behavior:'smooth',block:'nearest'})}
- }
- if('go' in b.dataset){st.done=true;draw();count();res.focus({preventScroll:true});res.scrollIntoView({behavior:'smooth'})}
- if('reset' in b.dataset){Object.assign(st,{s:null,o:null,w:null,done:false});st.r.clear();draw();scrollTo({top:0})}
- if('copy' in b.dataset){const ok=()=>b.textContent='복사했어요',sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='글을 골라 뒀어요. 복사하세요'};navigator.clipboard?navigator.clipboard.writeText(summary()).then(ok,sel):sel()}
-});
-draw();
+document.querySelectorAll('.sym a[href^="#c-"]').forEach(a=>a.addEventListener('click',()=>{
+ const k='진단 '+a.closest('tr').cells[0].textContent;
+ if(sent[k]||typeof window.gtag!=='function')return;
+ sent[k]=1;window.gtag('event','view_search_results',{search_term:k});
+}));
 })();
 </script>
 

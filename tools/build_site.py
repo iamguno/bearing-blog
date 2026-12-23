@@ -528,6 +528,11 @@ def render_tools(lang, src, out, first_image):
         frag = re.sub(r'\[\[(\w+)\]\]', lambda m: t[m.group(1)], frag)
         cta = f'<div class="cta"><p>{esc(L["home_cta"])}</p>{mail_button(L["subject"] + L["general"], "../contact/", lang)}</div>'
         frag = frag.replace('@@TABLES@@', size_tables(data, t) if data else '').replace('@@CTA@@', cta)
+        pics = os.path.join(src, TOOLS_DIR, name.replace(' 틀.html', ' 사진'))     # 도구에 쓰는 사진
+        if os.path.isdir(pics):
+            for f in sorted(os.listdir(pics)):
+                if f.endswith('.jpg'):
+                    shutil.copy(os.path.join(pics, f), os.path.join(out, 'images', f))
         path = f'{prefix}{slug}/'
         doc = page(f'{t["title"]} | {L["site"]}', t['desc'], f'<h1>{esc(t["title"])}</h1>\n' + frag, 2 if prefix else 1,
                    first_image, path, og_type='website', lang=lang, 
