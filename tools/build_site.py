@@ -30,7 +30,7 @@ CUSTOM_DOMAIN = 'blog.roviatech.co.kr'
 BASE_URL = f'https://{CUSTOM_DOMAIN}/' if CUSTOM_DOMAIN else 'https://iamguno.github.io/bearing-blog/'
 SITE_HOST = BASE_URL.split('/')[2]   # 방문 통계는 이 주소에서 열린 페이지만 센다 (미리보기는 세지 않는다)
 SITE_INTRO = ('30년 베어링 현장 경험과 공학 지식으로, 베어링 번호 읽는 법부터 '
-              '고장 원인과 베어링의 역사까지 쉽게 풀어 씁니다.')
+              '고장 원인과 베어링의 역사까지 다룹니다.')
 
 # 정식으로 열었는지 (2026-10-30 사장님 OK). False로 바꾸면 다시 미리보기(검색 제외)가 된다.
 SITE_OPEN = True
@@ -45,9 +45,9 @@ SITE_VERIFICATION = {'google-site-verification': 'FnGy8vwjUJnrvPE3zHXfZ7db4EVpiz
 # 고정 페이지: (원고 폴더의 '고정 페이지' 안 파일, 주소, 검색 결과에 보일 설명)
 PAGES_DIR = '고정 페이지'
 PAGES = [
-    ('소개.md', 'about', '30년 베어링 현장 경험으로 베어링을 쉽게 풀어 쓰는 로비아테크 블로그를 소개해요.'),
-    ('문의.md', 'contact', '베어링 견적, 호환품·단종품 찾기, 고장 상담을 메일로 받아요.'),
-    ('개인정보 처리방침.md', 'privacy', '로비아테크 블로그가 문의로 받은 개인정보를 어떻게 쓰고 관리하는지 알려 드려요.'),
+    ('소개.md', 'about', '30년 베어링 현장 경험을 바탕으로 운영하는 로비아테크 블로그를 소개합니다.'),
+    ('문의.md', 'contact', '베어링 견적, 호환품·단종품 찾기, 고장 상담을 메일로 받습니다.'),
+    ('개인정보 처리방침.md', 'privacy', '로비아테크 블로그가 문의로 받은 개인정보를 어떻게 쓰고 관리하는지 안내합니다.'),
 ]
 
 # 도구 페이지: (원고 폴더의 '도구' 안 틀 html, 언어별 문구 json, 주소). 틀의 [[이름]] 자리에 언어별 문구가 들어간다.
@@ -112,7 +112,7 @@ MAIL_SCRIPT = r'''<script>
     en: 'Bearing number:\nBrand:\nQuantity:\nRequired delivery date:\nApplication (machine):\nCompany:\nCountry:\nPhone:\n\nPlease attach photos if you have them.'
   };
   var notes = {
-    ko: ['메일 앱이 열리지 않으면 이 주소로 보내 주세요: ', '주소 복사', '복사했어요'],
+    ko: ['메일 앱이 열리지 않으면 이 주소로 보내 주세요: ', '주소 복사', '복사했습니다'],
     en: ["If your email app didn't open, please write to: ", 'Copy address', 'Copied']
   };
   function addr(el) { return el.getAttribute('data-u') + '@' + el.getAttribute('data-d'); }
