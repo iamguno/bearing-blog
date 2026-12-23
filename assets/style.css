@@ -195,4 +195,7 @@ summary { padding: 9px 0; cursor: pointer; font-weight: 600; color: var(--strong
   .dx th, .dx td { padding: 8px 6px; }
   .dx .mx { font-size: 14px; }
   .dx .mx thead th { font-size: 13px; }
+  .en .dx .mx th, .en .dx .mx td { padding: 8px 3px; }
+  .en .dx .mx tbody th { white-space: normal; }
+  .en .dx .mx thead th { font-size: 12px; }
 }

@@ -159,7 +159,7 @@ MAIL_SCRIPT = r'''<script>
 
 # 영어 페이지: 방문자가 동의할 때만 방문 통계를 켠다. 선택은 이 브라우저에만 남는다.
 # 동의 띠가 떠 있는 동안은 맨 아래(문의 버튼, 개인정보 처리방침 링크)가 가려지지 않게 그만큼 아래를 띄운다.
-CONSENT_HTML = '''<div class="consent" id="consent" hidden><p>We use Google Analytics cookies to count visits and see which articles are read and which bearing numbers are looked up.
+CONSENT_HTML = '''<div class="consent" id="consent" hidden><p>We use Google Analytics cookies to count visits and see which articles are read, which bearing numbers are looked up and which symptoms are selected.
 <button type="button" data-consent="yes">Accept</button><button type="button" data-consent="no">Decline</button></p></div>
 <script>
 (function () {
@@ -523,7 +523,8 @@ def render_tools(lang, src, out, first_image):
     prefix = 'en/' if lang == 'en' else ''
     for name, _, slug in tools_in(lang):
         t = TOOL_TEXT[slug][lang]
-        frag = open(os.path.join(src, TOOLS_DIR, name), encoding='utf-8').read()
+        own = os.path.join(src, TOOLS_DIR, name.replace('.html', ' (영어).html'))     # 영어 틀이 따로 있으면 그것을 쓴다
+        frag = open(own if lang == 'en' and os.path.exists(own) else os.path.join(src, TOOLS_DIR, name), encoding='utf-8').read()
         i = frag.index('<script>')
         frag = frag[:i] + re.sub(r'\s*(?<!:)//[^\n]*', '', frag[i:])     # 작업용 설명은 뺀다
         m = re.search(r'const DATA=(\{.*?\});', frag)
