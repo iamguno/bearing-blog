@@ -76,15 +76,16 @@ PUBLIC_EDITS = {}
 # 공개 페이지에 남으면 안 되는 말 (작업용 메모, 사업 계획, 책 제목)
 FORBIDDEN = ['올릴 때 쓸 정보', '현장 이야기 자리', '큰아빠', '사장님', '사실 확인', '수수료', '목표액', '『', '』']
 
-CTA_TEXT = '이 베어링 찾으세요? 번호나 사진만 보내 주세요.'
+CTA_TEXT = '견적이나 대체품 문의는 베어링 번호 또는 사진을 보내 주시면 됩니다.'
 CTA_TEXT_PREVIEW = '견적 문의는 사이트를 정식으로 열 때 함께 열어요.'
 
 # 언어별 화면 문구
 LANG = {
     'ko': dict(site=SITE_NAME, brand='로비아테크 <span>블로그</span>', intro=SITE_INTRO, locale='ko_KR',
                about='소개', contact='문의', privacy='개인정보 처리방침', switch='English', back='← 글 목록',
-               more='곧 더 많은 글이 올라와요.', cta=CTA_TEXT,
-               home_cta='베어링을 찾거나 고장으로 고민이면 번호나 사진만 보내 주세요.',
+               cta=CTA_TEXT, home_cta=CTA_TEXT, posts='글',
+               lookup='번호로 치수 찾기', lookup_hint='예: 6205ZZC3', lookup_go='찾기',
+               lookup_note='안지름, 바깥지름, 폭과 뒤 기호의 뜻이 나옵니다.', lookup_more='치수표 전체 보기',
                button='견적 문의하기', subject='[블로그 문의] ', general='견적·상담',
                email='메일 주소', email_fallback='버튼을 눌러 주세요', owner='로비아테크',
                preview='미리보기 사이트예요 · 정식으로 열기 전이라 검색에는 나오지 않아요', preview_foot=' · 미리보기'),
@@ -92,8 +93,10 @@ LANG = {
                intro=('Bearing know-how from 30 years in the bearing trade in Korea: '
                       'how to read bearing numbers, why bearings fail, and where bearings work.'),
                about='About', contact='Contact', privacy='Privacy Policy', switch='한국어', back='← All articles',
-               more='More articles are on the way.', cta='Looking for this bearing? Just send us the number or a photo.',
-               home_cta='Need a bearing or help with a failed one? Send us the bearing number or a photo.',
+               cta='For a quote or a replacement, send us the bearing number or a photo.',
+               home_cta='For a quote or a replacement, send us the bearing number or a photo.', posts='Articles',
+               lookup='Look up a bearing number', lookup_hint='e.g. 6205ZZC3', lookup_go='Search',
+               lookup_note='Shows the bore, outside diameter, width and what each suffix means.', lookup_more='See the full size chart',
                button='Request a Quote', subject='[Blog inquiry] ', general='Quote request',
                email='Email', email_fallback='Click the button', owner='ROVIA TECH',
                preview='Preview site · not yet open to search engines', preview_foot=' · Preview'),
@@ -410,7 +413,7 @@ def page(title, desc, body_html, depth, og_image, path, og_type='article', lang=
 <meta property="og:url" content="{esc(url)}">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body>
+<body class="{lang}">
 {bar}{hint}<header class="site-header"><div class="inner"><a class="brand" href="{home or './'}">{L["brand"]}</a><nav>{tool_nav}<a href="{home}about/">{L["about"]}</a><a href="{home}contact/">{L["contact"]}</a><a class="lang" href="{switch or './'}" hreflang="{other}">{L["switch"]}</a></nav></div></header>
 <main>
 {body_html}
@@ -469,8 +472,8 @@ def render_posts(lang, src_dir, files, out, pairs):
         first_image = first_image or og
         thumb = f'<img src="{"../" if lang == "en" else ""}images/{images[0]}" alt="">' if images else ''
         cards.append(f'<a class="card" href="posts/{p["slug"]}/">{thumb}<div class="body">'
-                     f'<span class="tag">{esc(p["category"])}</span><h2>{esc(p["title"])}</h2>'
-                     f'<p>{esc(p["desc"])}</p></div></a>')
+                     f'<h3>{esc(p["title"])}</h3>'
+                     f'<p>{esc(p["desc"])}</p><span class="tag">{esc(p["category"])}</span></div></a>')
         paths.append(path)
         print(f"#{p['num']} → {path} (그림 {len(images)}장)")
     return cards, paths, first_image
@@ -511,7 +514,7 @@ def size_tables(data, t):
         nums = [n for n in data if len(n) == 4 and n.startswith(s)]
         rows = ''.join(f'<tr><td>{n}</td>' + ''.join(f'<td>{x}</td>' for x in data[n]) + '</tr>' for n in nums)
         out.append(f'<details><summary>{t["table_name"].format(s=s, a=nums[0], b=nums[-1])}</summary><div class="table-wrap">'
-                   f'<table><thead><tr>{t["table_head"]}</tr></thead><tbody>{rows}</tbody></table></div></details>')
+                   f'<table class="num-table"><thead><tr>{t["table_head"]}</tr></thead><tbody>{rows}</tbody></table></div></details>')
     return '\n'.join(out)
 
 
@@ -550,10 +553,18 @@ def render_home(lang, cards, out, first_image):
     contact = 'contact/'
     home_cta = (f'<div class="cta"><p>{esc(L["home_cta"])}</p>'
                 f'{mail_button(L["subject"] + L["general"], contact, lang)}</div>' if SITE_OPEN else '')
-    tool_link = ''.join(f'<p><a class="btn" href="{s}/">{esc(TOOL_TEXT[s][lang]["title"])}</a></p>' for _, _, s in tools_in(lang))
-    body = (f'<section class="hero"><h1>{esc(L["site"])}</h1><p>{esc(L["intro"])}</p>{tool_link}</section>\n'
-            '<section class="cards">' + ''.join(cards) + '</section>\n'
-            f'<p class="more">{esc(L["more"])}</p>\n' + home_cta)
+    # 번호 검색기는 첫 화면에서 바로 찾고, 다른 도구는 문구 json의 'home' 한 줄과 함께 보여 준다
+    lookup = (f'<form class="lookup" id="lookup" action="finder/"><h2><label for="hq">{esc(L["lookup"])}</label></h2>'
+              f'<div class="row"><input id="hq" placeholder="{esc(L["lookup_hint"])}" autocomplete="off" autocapitalize="characters" spellcheck="false">'
+              f'<button type="submit">{esc(L["lookup_go"])}</button></div>'
+              f'<p>{esc(L["lookup_note"])} <a href="finder/">{esc(L["lookup_more"])}</a></p></form>'
+              "<script>document.getElementById('lookup').addEventListener('submit',function(e){e.preventDefault();"
+              "location.href='finder/#'+encodeURIComponent(document.getElementById('hq').value.trim());});</script>")
+    others = ''.join(f'<div class="tool"><h2><a href="{s}/">{esc(TOOL_TEXT[s][lang]["title"])}</a></h2><p>{esc(TOOL_TEXT[s][lang]["home"])}</p></div>'
+                     for _, _, s in tools_in(lang) if s != 'finder')
+    body = (f'<section class="hero"><h1>{esc(L["site"])}</h1><p>{esc(L["intro"])}</p></section>\n'
+            f'<section class="tools">{lookup}{others}</section>\n'
+            f'<h2 class="list-title">{esc(L["posts"])}</h2>\n<section class="cards">' + ''.join(cards) + '</section>\n' + home_cta)
     path = 'en/' if lang == 'en' else ''
     doc = page(L['site'], L['intro'], body, 1 if lang == 'en' else 0, first_image, path,
                og_type='website', lang=lang, alt={'ko': '', 'en': 'en/'})
